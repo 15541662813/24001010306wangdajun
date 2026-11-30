@@ -4,13 +4,13 @@
 */
 const mysql = require('mysql2/promise');
 
-const wangDbConfig = {
+const wang_db_config = {
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
 };
 
-const wangPool = mysql.createPool(wangDbConfig);
+const wang_pool = mysql.createPool(wang_db_config);
 
-module.exports = wangPool;
+module.exports = wang_pool;

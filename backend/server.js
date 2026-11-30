@@ -6,16 +6,16 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
-const wangRoutes = require('./routes/wang_routes');
+const wang_routes = require('./routes/wang_routes');
 
-const wangApp = express();
-const wangPort = 9306;
+const wang_app = express();
+const wang_port = 9306;
 
-wangApp.use(cors());
-wangApp.use(express.json());
-wangApp.use('/api', wangRoutes);
-wangApp.use(express.static(path.join(__dirname, '..', 'frontend')));
+wang_app.use(cors());
+wang_app.use(express.json());
+wang_app.use('/api', wang_routes);
+wang_app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
-wangApp.listen(wangPort, () => {
-  console.log(`wang server listening on http://localhost:${wangPort}`);
+wang_app.listen(wang_port, () => {
+  console.log(`wang server listening on http://localhost:${wang_port}`);
 });

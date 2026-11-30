@@ -3,10 +3,10 @@
 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy
 */
 const express = require('express');
-const wangController = require('../controllers/wang_controller');
+const wang_controller = require('../controllers/wang_controller');
 
-const wangRouter = express.Router();
+const wang_router = express.Router();
 
-wangRouter.get('/health', wangController.wangHealth);
+wang_router.get('/health', wang_controller.wang_health);
 
-module.exports = wangRouter;
+module.exports = wang_router;

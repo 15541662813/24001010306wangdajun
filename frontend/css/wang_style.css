@@ -14,7 +14,7 @@ body {
   overflow-x: hidden;
 }
 
-.wang-canvas-bg {
+.wang_canvas_bg {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -23,30 +23,30 @@ body {
   pointer-events: none;
 }
 
-.wang-main {
+.wang_main {
   max-width: 900px;
   margin: 0 auto;
   padding: 40px 20px;
 }
 
-.wang-hero {
+.wang_hero {
   text-align: center;
   margin-bottom: 30px;
 }
 
-.wang-title {
+.wang_title {
   font-size: 42px;
   color: #ff6f61;
   text-shadow: 3px 3px 0 #ffd166;
   margin: 0 0 10px;
 }
 
-.wang-subtitle {
+.wang_subtitle {
   font-size: 18px;
   color: #6b5b4b;
 }
 
-.wang-card {
+.wang_card {
   background: rgba(255, 255, 255, 0.92);
   border: 4px solid #ffd166;
   border-radius: 28px;
@@ -55,7 +55,7 @@ body {
   margin-bottom: 28px;
 }
 
-.wang-section-title {
+.wang_section_title {
   margin-top: 0;
   color: #118ab2;
   font-size: 24px;
@@ -63,13 +63,13 @@ body {
   padding-bottom: 8px;
 }
 
-.wang-info-list {
+.wang_info_list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.wang-info-item {
+.wang_info_item {
   background: #e3fcdf;
   border-radius: 14px;
   padding: 12px 16px;
@@ -78,18 +78,18 @@ body {
   border-left: 6px solid #06d6a0;
 }
 
-.wang-label {
+.wang_label {
   font-weight: bold;
   color: #ef476f;
 }
 
-.wang-nav {
+.wang_nav {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
 }
 
-.wang-nav-link {
+.wang_nav_link {
   display: inline-block;
   text-decoration: none;
   color: #073b4c;
@@ -103,20 +103,20 @@ body {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.wang-nav-link:hover {
+.wang_nav_link:hover {
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 #ef476f;
   background: #ffe29a;
 }
 
-.wang-page-title {
+.wang_page_title {
   color: #ef476f;
   text-align: center;
   font-size: 36px;
   text-shadow: 2px 2px 0 #ffd166;
 }
 
-.wang-page-content {
+.wang_page_content {
   background: rgba(255, 255, 255, 0.92);
   border: 4px solid #06d6a0;
   border-radius: 28px;
@@ -126,7 +126,7 @@ body {
   font-size: 17px;
 }
 
-.wang-back-link {
+.wang_back_link {
   display: inline-block;
   margin-top: 20px;
   color: #118ab2;
@@ -134,7 +134,7 @@ body {
   text-decoration: none;
 }
 
-.wang-footer {
+.wang_footer {
   text-align: center;
   font-size: 14px;
   color: #6b5b4b;

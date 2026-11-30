@@ -3,51 +3,51 @@
 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy
 */
 (function () {
-  const wangCanvas = document.getElementById('wangCanvasBg');
-  if (!wangCanvas) return;
+  const wang_canvas = document.getElementById('wang_canvas_bg');
+  if (!wang_canvas) return;
 
-  const wangCtx = wangCanvas.getContext('2d');
-  let wangParticles = [];
-  const wangColors = ['#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#ff9f1c'];
+  const wang_ctx = wang_canvas.getContext('2d');
+  let wang_particles = [];
+  const wang_colors = ['#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#ff9f1c'];
 
-  function wangResize() {
-    wangCanvas.width = window.innerWidth;
-    wangCanvas.height = window.innerHeight;
-    wangParticles = [];
-    const wangCount = Math.floor((wangCanvas.width * wangCanvas.height) / 14000);
-    for (let wangIndex = 0; wangIndex < wangCount; wangIndex++) {
-      wangParticles.push({
-        wangX: Math.random() * wangCanvas.width,
-        wangY: Math.random() * wangCanvas.height,
-        wangRadius: 6 + Math.random() * 14,
-        wangSpeedY: 0.3 + Math.random() * 0.8,
-        wangSpeedX: (Math.random() - 0.5) * 0.4,
-        wangColor: wangColors[Math.floor(Math.random() * wangColors.length)],
+  function wang_resize() {
+    wang_canvas.width = window.innerWidth;
+    wang_canvas.height = window.innerHeight;
+    wang_particles = [];
+    const wang_count = Math.floor((wang_canvas.width * wang_canvas.height) / 14000);
+    for (let wang_index = 0; wang_index < wang_count; wang_index++) {
+      wang_particles.push({
+        wang_x: Math.random() * wang_canvas.width,
+        wang_y: Math.random() * wang_canvas.height,
+        wang_radius: 6 + Math.random() * 14,
+        wang_speed_y: 0.3 + Math.random() * 0.8,
+        wang_speed_x: (Math.random() - 0.5) * 0.4,
+        wang_color: wang_colors[Math.floor(Math.random() * wang_colors.length)],
       });
     }
   }
 
-  function wangDraw() {
-    wangCtx.clearRect(0, 0, wangCanvas.width, wangCanvas.height);
-    wangParticles.forEach((wangParticle) => {
-      wangCtx.beginPath();
-      wangCtx.arc(wangParticle.wangX, wangParticle.wangY, wangParticle.wangRadius, 0, Math.PI * 2);
-      wangCtx.fillStyle = wangParticle.wangColor;
-      wangCtx.globalAlpha = 0.45;
-      wangCtx.fill();
-      wangCtx.globalAlpha = 1;
+  function wang_draw() {
+    wang_ctx.clearRect(0, 0, wang_canvas.width, wang_canvas.height);
+    wang_particles.forEach((wang_particle) => {
+      wang_ctx.beginPath();
+      wang_ctx.arc(wang_particle.wang_x, wang_particle.wang_y, wang_particle.wang_radius, 0, Math.PI * 2);
+      wang_ctx.fillStyle = wang_particle.wang_color;
+      wang_ctx.globalAlpha = 0.45;
+      wang_ctx.fill();
+      wang_ctx.globalAlpha = 1;
 
-      wangParticle.wangY -= wangParticle.wangSpeedY;
-      wangParticle.wangX += wangParticle.wangSpeedX;
-      if (wangParticle.wangY + wangParticle.wangRadius < 0) {
-        wangParticle.wangY = wangCanvas.height + wangParticle.wangRadius;
-        wangParticle.wangX = Math.random() * wangCanvas.width;
+      wang_particle.wang_y -= wang_particle.wang_speed_y;
+      wang_particle.wang_x += wang_particle.wang_speed_x;
+      if (wang_particle.wang_y + wang_particle.wang_radius < 0) {
+        wang_particle.wang_y = wang_canvas.height + wang_particle.wang_radius;
+        wang_particle.wang_x = Math.random() * wang_canvas.width;
       }
     });
-    requestAnimationFrame(wangDraw);
+    requestAnimationFrame(wang_draw);
   }
 
-  window.addEventListener('resize', wangResize);
-  wangResize();
-  wangDraw();
+  window.addEventListener('resize', wang_resize);
+  wang_resize();
+  wang_draw();
 })();
