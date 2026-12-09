@@ -1,0 +1,107 @@
+<!--
+姓名：【王大军】 | 学号：【24001010306】 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+说明：管理端仪表盘（总量统计、分类歌单条形图、近 7 天新增歌曲折线图、Top5 与最新评论）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 - 网易云音乐管理后台</title>
+  <link rel="stylesheet" href="../fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="../css/wang_admin.css">
+</head>
+<body>
+  <div class="wang_admin">
+    <aside class="wang_admin_side">
+      <div class="wang_admin_logo">
+        <span class="wang_admin_logo_icon"><i class="wang_icon wang_icon-headphones"></i></span>
+        <span class="wang_admin_logo_text"><strong>网易云音乐</strong><span>管理后台</span></span>
+      </div>
+      <nav class="wang_admin_nav">
+        <a class="wang_admin_nav_item" href="index.html" data-page="index"><i class="wang_icon wang_icon-list"></i><span>仪表盘</span></a>
+        <a class="wang_admin_nav_item" href="playlist.html" data-page="playlist"><i class="wang_icon wang_icon-album"></i><span>歌单管理</span></a>
+        <a class="wang_admin_nav_item" href="song.html" data-page="song"><i class="wang_icon wang_icon-headphones"></i><span>歌曲管理</span></a>
+        <a class="wang_admin_nav_item" href="user.html" data-page="user"><i class="wang_icon wang_icon-user"></i><span>用户管理</span></a>
+        <a class="wang_admin_nav_item" href="comment.html" data-page="comment"><i class="wang_icon wang_icon-comment"></i><span>评论管理</span></a>
+      </nav>
+      <div class="wang_admin_side_footer">
+        <a href="../index.html"><i class="wang_icon wang_icon-previous"></i><span>返回前台</span></a>
+        <p>姓名：王大军<br>学号：24001010306</p>
+      </div>
+    </aside>
+
+    <div class="wang_admin_body">
+      <header class="wang_admin_topbar">
+        <h1 class="wang_admin_page_title">仪表盘</h1>
+        <div class="wang_admin_top_user">
+          <span class="wang_admin_top_name"><i class="wang_icon wang_icon-user"></i><span class="wang_admin_top_name_text" data-admin-name>管理员</span></span>
+          <button class="wang_admin_logout" type="button" data-admin-logout>退出登录</button>
+        </div>
+      </header>
+
+      <main class="wang_admin_main">
+        <div class="wang_admin_stats">
+          <div class="wang_admin_stat">
+            <span class="wang_admin_stat_icon"><i class="wang_icon wang_icon-user"></i></span>
+            <span class="wang_admin_stat_info"><strong class="wang_admin_stat_value" id="wang_stat_user">0</strong><span class="wang_admin_stat_label">注册用户</span></span>
+          </div>
+          <div class="wang_admin_stat">
+            <span class="wang_admin_stat_icon"><i class="wang_icon wang_icon-album"></i></span>
+            <span class="wang_admin_stat_info"><strong class="wang_admin_stat_value" id="wang_stat_playlist">0</strong><span class="wang_admin_stat_label">歌单总数</span></span>
+          </div>
+          <div class="wang_admin_stat">
+            <span class="wang_admin_stat_icon"><i class="wang_icon wang_icon-headphones"></i></span>
+            <span class="wang_admin_stat_info"><strong class="wang_admin_stat_value" id="wang_stat_song">0</strong><span class="wang_admin_stat_label">歌曲总数</span></span>
+          </div>
+          <div class="wang_admin_stat">
+            <span class="wang_admin_stat_icon"><i class="wang_icon wang_icon-comment"></i></span>
+            <span class="wang_admin_stat_info"><strong class="wang_admin_stat_value" id="wang_stat_comment">0</strong><span class="wang_admin_stat_label">评论总数</span></span>
+          </div>
+        </div>
+
+        <div class="wang_admin_grid2">
+          <section class="wang_admin_card">
+            <div class="wang_admin_card_head">
+              <h2 class="wang_admin_card_title">各分类歌单数量</h2>
+              <span class="wang_admin_muted">分类维度</span>
+            </div>
+            <div class="wang_admin_bars" id="wang_chart_category"></div>
+          </section>
+
+          <section class="wang_admin_card">
+            <div class="wang_admin_card_head">
+              <h2 class="wang_admin_card_title">近 7 天新增歌曲<small id="wang_trend_range"></small></h2>
+              <span class="wang_admin_muted">按上传日期统计</span>
+            </div>
+            <canvas class="wang_admin_chart" id="wang_chart_trend"></canvas>
+          </section>
+        </div>
+
+        <div class="wang_admin_grid2">
+          <section class="wang_admin_card">
+            <div class="wang_admin_card_head">
+              <h2 class="wang_admin_card_title">播放量 Top5</h2>
+              <a class="wang_admin_muted" href="song.html">去管理 →</a>
+            </div>
+            <div class="wang_admin_mini_list" id="wang_top_songs"></div>
+          </section>
+
+          <section class="wang_admin_card">
+            <div class="wang_admin_card_head">
+              <h2 class="wang_admin_card_title">最新评论</h2>
+              <a class="wang_admin_muted" href="comment.html">去审核 →</a>
+            </div>
+            <div class="wang_admin_mini_list" id="wang_recent_comments"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/wang_api.js"></script>
+  <script src="../js/wang_admin_common.js"></script>
+  <script src="../js/wang_admin_index.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!--
+姓名：【王大军】 | 学号：【24001010306】 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+说明：管理端歌单管理（列表、搜索、分页、新增、编辑、删除）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歌单管理 - 网易云音乐管理后台</title>
+  <link rel="stylesheet" href="../fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="../css/wang_admin.css">
+</head>
+<body>
+  <div class="wang_admin">
+    <aside class="wang_admin_side">
+      <div class="wang_admin_logo">
+        <span class="wang_admin_logo_icon"><i class="wang_icon wang_icon-headphones"></i></span>
+        <span class="wang_admin_logo_text"><strong>网易云音乐</strong><span>管理后台</span></span>
+      </div>
+      <nav class="wang_admin_nav">
+        <a class="wang_admin_nav_item" href="index.html" data-page="index"><i class="wang_icon wang_icon-list"></i><span>仪表盘</span></a>
+        <a class="wang_admin_nav_item" href="playlist.html" data-page="playlist"><i class="wang_icon wang_icon-album"></i><span>歌单管理</span></a>
+        <a class="wang_admin_nav_item" href="song.html" data-page="song"><i class="wang_icon wang_icon-headphones"></i><span>歌曲管理</span></a>
+        <a class="wang_admin_nav_item" href="user.html" data-page="user"><i class="wang_icon wang_icon-user"></i><span>用户管理</span></a>
+        <a class="wang_admin_nav_item" href="comment.html" data-page="comment"><i class="wang_icon wang_icon-comment"></i><span>评论管理</span></a>
+      </nav>
+      <div class="wang_admin_side_footer">
+        <a href="../index.html"><i class="wang_icon wang_icon-previous"></i><span>返回前台</span></a>
+        <p>姓名：王大军<br>学号：24001010306</p>
+      </div>
+    </aside>
+
+    <div class="wang_admin_body">
+      <header class="wang_admin_topbar">
+        <h1 class="wang_admin_page_title">歌单管理</h1>
+        <div class="wang_admin_top_user">
+          <span class="wang_admin_top_name"><i class="wang_icon wang_icon-user"></i><span class="wang_admin_top_name_text" data-admin-name>管理员</span></span>
+          <button class="wang_admin_logout" type="button" data-admin-logout>退出登录</button>
+        </div>
+      </header>
+
+      <main class="wang_admin_main">
+        <section class="wang_admin_card">
+          <div class="wang_admin_toolbar">
+            <div class="wang_admin_toolbar_group">
+              <input class="wang_admin_input wang_admin_search" type="text" id="wang_playlist_search" placeholder="搜索歌单名称 / 标签 / 简介">
+              <button class="wang_admin_btn wang_admin_btn_ghost" type="button" id="wang_playlist_search_btn"><i class="wang_icon wang_icon-search"></i>搜索</button>
+            </div>
+            <button class="wang_admin_btn" type="button" id="wang_playlist_add"><i class="wang_icon wang_icon-play"></i>新增歌单</button>
+          </div>
+
+          <div class="wang_admin_table_wrap">
+            <table class="wang_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>封面</th>
+                  <th>歌单名称</th>
+                  <th>分类</th>
+                  <th>标签</th>
+                  <th>播放量</th>
+                  <th>收藏量</th>
+                  <th>歌曲数</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="wang_playlist_tbody"></tbody>
+            </table>
+          </div>
+          <div class="wang_admin_pager" id="wang_playlist_pager"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="wang_admin_modal" id="wang_playlist_modal">
+    <div class="wang_admin_modal_dialog">
+      <div class="wang_admin_modal_head">
+        <h3 id="wang_playlist_modal_title">新增歌单</h3>
+        <button class="wang_admin_modal_close" type="button" data-close>×</button>
+      </div>
+      <form id="wang_playlist_form">
+        <div class="wang_admin_modal_body">
+          <input type="hidden" id="wang_playlist_id">
+          <div class="wang_admin_field">
+            <label class="wang_admin_field_label" for="wang_playlist_title">歌单名称</label>
+            <input class="wang_admin_input" type="text" id="wang_playlist_title" maxlength="100" placeholder="请输入歌单名称">
+          </div>
+          <div class="wang_admin_field_row">
+            <div class="wang_admin_field">
+              <label class="wang_admin_field_label" for="wang_playlist_category">所属分类</label>
+              <select class="wang_admin_select" id="wang_playlist_category"></select>
+            </div>
+            <div class="wang_admin_field">
+              <label class="wang_admin_field_label" for="wang_playlist_cover">封面图片</label>
+              <select class="wang_admin_select" id="wang_playlist_cover"></select>
+            </div>
+          </div>
+          <div class="wang_admin_field">
+            <label class="wang_admin_field_label" for="wang_playlist_tags">标签（英文逗号分隔）</label>
+            <input class="wang_admin_input" type="text" id="wang_playlist_tags" maxlength="100" placeholder="例如：流行,华语,精选">
+          </div>
+          <div class="wang_admin_field">
+            <label class="wang_admin_field_label" for="wang_playlist_description">歌单简介</label>
+            <textarea class="wang_admin_textarea" id="wang_playlist_description" rows="3" maxlength="500" placeholder="请输入歌单简介"></textarea>
+          </div>
+          <div class="wang_admin_field_row">
+            <div class="wang_admin_field">
+              <label class="wang_admin_field_label" for="wang_playlist_play">播放量</label>
+              <input class="wang_admin_input" type="number" id="wang_playlist_play" min="0" value="0">
+            </div>
+            <div class="wang_admin_field">
+              <label class="wang_admin_field_label" for="wang_playlist_fav">收藏量</label>
+              <input class="wang_admin_input" type="number" id="wang_playlist_fav" min="0" value="0">
+            </div>
+          </div>
+        </div>
+        <div class="wang_admin_modal_footer">
+          <button class="wang_admin_btn wang_admin_btn_ghost" type="button" data-close>取消</button>
+          <button class="wang_admin_btn" type="submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/wang_api.js"></script>
+  <script src="../js/wang_admin_common.js"></script>
+  <script src="../js/wang_admin_playlist.js"></script>
+</body>
+</html>

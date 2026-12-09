@@ -1,0 +1,47 @@
+/*
+姓名：【王大军】 | 学号：【24001010306】 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+图标字体：wang_iconfont（来源 iconfont.cn 阿里巴巴矢量图标库 24gl 线性图标集，17 个图标本地打包）
+用法：<i class="wang_icon wang_icon-play"></i>
+可用类名：wang_icon-album / wang_icon-comment / wang_icon-download / wang_icon-headphones /
+         wang_icon-heart / wang_icon-list / wang_icon-next / wang_icon-pause / wang_icon-play /
+         wang_icon-previous / wang_icon-repeat / wang_icon-search / wang_icon-share /
+         wang_icon-shuffle / wang_icon-star / wang_icon-user / wang_icon-volume
+*/
+@font-face {
+  font-family: "wang_iconfont";
+  src: url('wang_iconfont.woff2') format('woff2'),
+  url('wang_iconfont.woff') format('woff'),
+  url('wang_iconfont.ttf') format('truetype'),
+  url('wang_iconfont.svg') format('svg');
+}
+
+[class^="wang_icon-"], [class*=" wang_icon-"] {
+  font-family: 'wang_iconfont' !important;font-size: 16px;
+  font-style:normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+
+
+.wang_icon-album::before { content: "\ea01"; }
+.wang_icon-comment::before { content: "\ea02"; }
+.wang_icon-download::before { content: "\ea03"; }
+.wang_icon-headphones::before { content: "\ea04"; }
+.wang_icon-heart::before { content: "\ea05"; }
+.wang_icon-list::before { content: "\ea06"; }
+.wang_icon-next::before { content: "\ea07"; }
+.wang_icon-pause::before { content: "\ea08"; }
+.wang_icon-play::before { content: "\ea09"; }
+.wang_icon-previous::before { content: "\ea0a"; }
+.wang_icon-repeat::before { content: "\ea0b"; }
+.wang_icon-search::before { content: "\ea0c"; }
+.wang_icon-share::before { content: "\ea0d"; }
+.wang_icon-shuffle::before { content: "\ea0e"; }
+.wang_icon-star::before { content: "\ea0f"; }
+.wang_icon-user::before { content: "\ea10"; }
+.wang_icon-volume::before { content: "\ea11"; }
+
+

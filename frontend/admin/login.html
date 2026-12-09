@@ -1,0 +1,44 @@
+<!--
+姓名：【王大军】 | 学号：【24001010306】 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+说明：管理端登录页（管理员账号校验 + token 保存）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理端登录 - 网易云音乐（模仿项目）</title>
+  <link rel="stylesheet" href="../fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="../css/wang_admin.css">
+</head>
+<body>
+  <div class="wang_admin_login">
+    <div class="wang_admin_login_card">
+      <div class="wang_admin_login_logo"><i class="wang_icon wang_icon-headphones"></i></div>
+      <h1 class="wang_admin_login_title">网易云音乐 · 管理后台</h1>
+      <p class="wang_admin_login_sub">请使用管理员账号登录，普通用户无法访问</p>
+
+      <form id="wang_admin_login_form" novalidate>
+        <div class="wang_admin_field">
+          <label class="wang_admin_field_label" for="wang_admin_username">用户名</label>
+          <input class="wang_admin_input" type="text" id="wang_admin_username" maxlength="20" placeholder="请输入管理员用户名" autocomplete="username">
+        </div>
+        <div class="wang_admin_field">
+          <label class="wang_admin_field_label" for="wang_admin_password">密码</label>
+          <input class="wang_admin_input" type="password" id="wang_admin_password" maxlength="20" placeholder="请输入密码" autocomplete="current-password">
+        </div>
+        <p class="wang_admin_error" id="wang_admin_login_error"></p>
+        <button class="wang_admin_btn wang_admin_btn_block" id="wang_admin_login_submit" type="submit">登录管理后台</button>
+      </form>
+
+      <p class="wang_admin_login_tip">演示管理员：wangdajun / 123456<br>普通账号 linqinghe / 123456 会被拒绝登录</p>
+      <a class="wang_admin_login_back" href="../index.html">← 返回前台</a>
+    </div>
+  </div>
+
+  <script src="../js/wang_api.js"></script>
+  <script src="../js/wang_admin_common.js"></script>
+  <script src="../js/wang_admin_login.js"></script>
+</body>
+</html>

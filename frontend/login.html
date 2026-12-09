@@ -1,0 +1,64 @@
+<!--
+姓名：【王大军】 | 学号：【24001010306】 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+说明：移动端登录页（表单校验 + canvas 图形验证码 + token 保存）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>登录 - 网易云音乐（模仿项目）</title>
+  <link rel="stylesheet" href="fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app wang_app_no_tab">
+    <header class="wang_header wang_header_plain">
+      <a class="wang_back_btn" href="profile.html" aria-label="返回"><i class="wang_icon wang_icon-previous"></i></a>
+      <span class="wang_header_title">登录</span>
+      <span class="wang_header_action"></span>
+    </header>
+
+    <main class="wang_auth">
+      <div class="wang_auth_logo"><i class="wang_icon wang_icon-headphones"></i></div>
+      <h1 class="wang_auth_title">登录网易云音乐</h1>
+      <p class="wang_auth_sub">登录后同步收藏、评论与播放记录</p>
+
+      <form class="wang_auth_form" id="wang_login_form" novalidate>
+        <div class="wang_field">
+          <input type="text" id="wang_login_username" maxlength="20" placeholder="用户名（字母开头，3-20 位）" autocomplete="username">
+        </div>
+        <div class="wang_field">
+          <input type="password" id="wang_login_password" maxlength="20" placeholder="密码（6-20 位）" autocomplete="current-password">
+        </div>
+        <div class="wang_field wang_field_captcha">
+          <input type="text" id="wang_login_captcha" maxlength="4" placeholder="图形验证码" autocomplete="off">
+          <canvas id="wang_captcha_canvas" width="96" height="36" title="点击刷新验证码"></canvas>
+        </div>
+        <p class="wang_form_error" id="wang_login_error"></p>
+        <button class="wang_btn wang_btn_block" id="wang_login_submit" type="submit">登录</button>
+      </form>
+
+      <div class="wang_auth_links">
+        <a href="register.html" id="wang_login_register">没有账号？立即注册</a>
+        <a href="index.html">先随便逛逛</a>
+      </div>
+
+      <div class="wang_demo_tip">
+        <span>演示账号：wangdajun / 123456（管理员）<br>普通用户：linqinghe / 123456</span>
+        <button type="button" id="wang_demo_fill">一键填入</button>
+      </div>
+
+      <footer class="wang_footer">
+        <p>姓名：王大军 | 学号：24001010306 | 2026-12-07</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_main.js"></script>
+  <script src="js/wang_login.js"></script>
+</body>
+</html>

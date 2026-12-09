@@ -1,0 +1,110 @@
+<!--
+姓名：【王大军】 | 学号：【24001010306】 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+说明：移动端「我的」页面（用户信息卡、我的收藏、最近播放、设置列表、管理后台入口）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ec4141">
+  <title>我的 - 网易云音乐（模仿项目）</title>
+  <link rel="stylesheet" href="fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app">
+    <header class="wang_header">
+      <span class="wang_header_title">我的</span>
+      <a class="wang_header_action" href="about.html" aria-label="项目说明"><i class="wang_icon wang_icon-star"></i></a>
+    </header>
+
+    <section class="wang_profile_card">
+      <div class="wang_profile_guest" id="wang_profile_guest">
+        <span class="wang_avatar">W</span>
+        <div class="wang_profile_info">
+          <p class="wang_profile_name">未登录</p>
+          <p class="wang_profile_sub">登录后同步你的音乐收藏</p>
+        </div>
+        <a class="wang_btn wang_btn_small" href="login.html?redirect=profile.html">登录 / 注册</a>
+      </div>
+
+      <div class="wang_profile_user" id="wang_profile_user" hidden>
+        <span class="wang_avatar" id="wang_profile_avatar">W</span>
+        <div class="wang_profile_info">
+          <p class="wang_profile_name" id="wang_profile_nickname">—</p>
+          <p class="wang_profile_username" id="wang_profile_username">@—</p>
+        </div>
+        <button class="wang_text_btn" id="wang_profile_logout" type="button">退出</button>
+      </div>
+
+      <div class="wang_profile_stats">
+        <div><strong id="wang_profile_fav_count">0</strong><span>收藏</span></div>
+        <div><strong id="wang_profile_play_count">0</strong><span>最近播放</span></div>
+        <div><strong>128</strong><span>关注</span></div>
+        <div><strong>396</strong><span>粉丝</span></div>
+      </div>
+    </section>
+
+    <section class="wang_section">
+      <div class="wang_section_head">
+        <h2 class="wang_section_title">我的收藏</h2>
+        <a class="wang_section_more" href="playlist.html">更多<i class="wang_icon wang_icon-next"></i></a>
+      </div>
+      <div class="wang_hscroll" id="wang_profile_favorites"></div>
+      <div class="wang_empty_small" id="wang_profile_fav_empty" hidden>暂无收藏，去歌单广场逛逛吧</div>
+    </section>
+
+    <section class="wang_section">
+      <div class="wang_section_head">
+        <h2 class="wang_section_title">最近播放</h2>
+        <span class="wang_section_more" id="wang_profile_history_total"></span>
+      </div>
+      <div class="wang_hscroll" id="wang_profile_history"></div>
+      <div class="wang_empty_small" id="wang_profile_history_empty" hidden>暂无播放记录，去听一首吧</div>
+    </section>
+
+    <section class="wang_section wang_settings">
+      <div class="wang_settings_list">
+        <button class="wang_setting_item" id="wang_setting_account" type="button">
+          <i class="wang_icon wang_icon-user"></i><span>账号与安全</span>
+          <i class="wang_icon wang_icon-next wang_setting_arrow"></i>
+        </button>
+        <button class="wang_setting_item" id="wang_setting_notify" type="button">
+          <i class="wang_icon wang_icon-comment"></i><span>消息通知</span>
+          <span class="wang_switch" id="wang_switch_notify"></span>
+        </button>
+        <button class="wang_setting_item" id="wang_setting_clear" type="button">
+          <i class="wang_icon wang_icon-repeat"></i><span>清除缓存</span>
+          <i class="wang_icon wang_icon-next wang_setting_arrow"></i>
+        </button>
+        <a class="wang_setting_item" href="about.html">
+          <i class="wang_icon wang_icon-star"></i><span>关于我们</span>
+          <i class="wang_icon wang_icon-next wang_setting_arrow"></i>
+        </a>
+        <button class="wang_setting_item" id="wang_setting_admin" type="button">
+          <i class="wang_icon wang_icon-headphones"></i><span>管理后台</span>
+          <i class="wang_icon wang_icon-next wang_setting_arrow"></i>
+        </button>
+      </div>
+    </section>
+
+    <footer class="wang_footer">
+      <p>网易云音乐的模仿与制作 · 高级网页设计I 三级项目</p>
+      <p>姓名：王大军 | 学号：24001010306 | 2026-12-07</p>
+    </footer>
+
+    <nav class="wang_tabbar">
+      <a class="wang_tabbar_item" href="index.html" data-tab="index"><i class="wang_icon wang_icon-headphones"></i><span>发现</span></a>
+      <a class="wang_tabbar_item" href="ranking.html" data-tab="ranking"><i class="wang_icon wang_icon-list"></i><span>排行榜</span></a>
+      <a class="wang_tabbar_item" href="search.html" data-tab="search"><i class="wang_icon wang_icon-search"></i><span>搜索</span></a>
+      <a class="wang_tabbar_item" href="profile.html" data-tab="profile"><i class="wang_icon wang_icon-user"></i><span>我的</span></a>
+    </nav>
+  </div>
+
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_main.js"></script>
+  <script src="js/wang_profile.js"></script>
+</body>
+</html>

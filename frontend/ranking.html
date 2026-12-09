@@ -1,0 +1,53 @@
+<!--
+姓名：【王大军】 | 学号：【24001010306】 |
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+说明：移动端排行榜页（热歌榜 / 新歌榜切换、排名徽标、点击播放）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ec4141">
+  <title>排行榜 - 网易云音乐（模仿项目）</title>
+  <link rel="stylesheet" href="fonts/wang_iconfont.css">
+  <link rel="stylesheet" href="css/wang_style.css">
+</head>
+<body>
+  <div class="wang_app">
+    <header class="wang_header">
+      <span class="wang_header_title">排行榜</span>
+      <a class="wang_header_action" href="search.html" aria-label="搜索"><i class="wang_icon wang_icon-search"></i></a>
+    </header>
+
+    <section class="wang_rank_banner">
+      <h2>网易云音乐榜</h2>
+      <p id="wang_rank_tip">按播放量实时排序 · 每日更新</p>
+    </section>
+
+    <div class="wang_rank_tabs">
+      <div class="wang_tabs" id="wang_rank_tabs">
+        <button class="wang_tab wang_tab_active" type="button" data-mode="hot">热歌榜</button>
+        <button class="wang_tab" type="button" data-mode="new">新歌榜</button>
+      </div>
+    </div>
+
+    <div class="wang_rank_list" id="wang_rank_list"></div>
+
+    <footer class="wang_footer">
+      <p>姓名：王大军 | 学号：24001010306 | 2026-12-07</p>
+    </footer>
+
+    <nav class="wang_tabbar">
+      <a class="wang_tabbar_item" href="index.html" data-tab="index"><i class="wang_icon wang_icon-headphones"></i><span>发现</span></a>
+      <a class="wang_tabbar_item" href="ranking.html" data-tab="ranking"><i class="wang_icon wang_icon-list"></i><span>排行榜</span></a>
+      <a class="wang_tabbar_item" href="search.html" data-tab="search"><i class="wang_icon wang_icon-search"></i><span>搜索</span></a>
+      <a class="wang_tabbar_item" href="profile.html" data-tab="profile"><i class="wang_icon wang_icon-user"></i><span>我的</span></a>
+    </nav>
+  </div>
+
+  <script src="js/wang_api.js"></script>
+  <script src="js/wang_main.js"></script>
+  <script src="js/wang_ranking.js"></script>
+</body>
+</html>

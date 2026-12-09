@@ -1,0 +1,36 @@
+<!--
+姓名：【王大军】 | 学号：【24001010306】 |
+时间：2026-11-30 | 大模型：Tencent Hunyuan Hy
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库测试 - 王大军的卡通导航站</title>
+  <link rel="stylesheet" href="css/wang_style.css">
+</head>
+<body>
+  <canvas id="wang_canvas_bg" class="wang_canvas_bg"></canvas>
+
+  <main class="wang_main">
+    <h1 class="wang_page_title">数据库连接测试</h1>
+    <section class="wang_page_content">
+      <div class="wang_form_item">
+        <label class="wang_label" for="wang_db_username">用户名：</label>
+        <input class="wang_input" type="text" id="wang_db_username" placeholder="请输入数据库用户名">
+      </div>
+      <div class="wang_form_item">
+        <label class="wang_label" for="wang_db_password">密码：</label>
+        <input class="wang_input" type="password" id="wang_db_password" placeholder="请输入数据库密码">
+      </div>
+      <button class="wang_button" id="wang_test_btn">测试连接</button>
+      <p class="wang_result" id="wang_db_result"></p>
+    </section>
+    <a class="wang_back_link" href="index.html">返回首页</a>
+  </main>
+
+  <script src="js/wang_main.js"></script>
+  <script src="js/wang_database.js"></script>
+</body>
+</html>
