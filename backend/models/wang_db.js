@@ -9,8 +9,22 @@ const wang_db_config = {
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  allowPublicKeyRetrieval: true,
+  charset: 'utf8mb4',
+  dateStrings: true,
 };
 
 const wang_pool = mysql.createPool(wang_db_config);
 
-module.exports = wang_pool;
+const wang_test_connection = async (wang_user, wang_password) => {
+  const wang_connection = await mysql.createConnection({
+    host: wang_db_config.host,
+    user: wang_user,
+    password: wang_password,
+    allowPublicKeyRetrieval: true,
+  });
+  await wang_connection.query('SELECT 1');
+  await wang_connection.end();
+};
+
+module.exports = { wang_pool, wang_test_connection };
