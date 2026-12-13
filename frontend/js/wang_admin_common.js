@@ -4,7 +4,11 @@
 说明：管理端公共脚本（管理员鉴权、请求封装、布局初始化、分页、模态框、封面资源）
 */
 (function (wang_global) {
-  var wang_admin_base = '/api/admin';
+  // 页面由 9306 后端托管时用相对路径；若通过 file:// 或其它端口预览，则直连 9306 后端
+  var wang_admin_base =
+    location.protocol === 'file:' || (location.port && location.port !== '9306')
+      ? 'http://localhost:9306/api/admin'
+      : '/api/admin';
 
   // ===== 管理端请求封装 =====
   async function wang_admin_request(wang_path, wang_options) {
