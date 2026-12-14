@@ -2216,7 +2216,8 @@ textarea {
   }
 
   .wang_app {
-    max-width: 1120px;
+    max-width: none;
+    box-shadow: none;
   }
 
   /* 登录 / 注册 / 播放页保持窄版式 */
@@ -2234,7 +2235,8 @@ textarea {
   }
 
   .wang_banner {
-    aspect-ratio: 4 / 1;
+    aspect-ratio: 5 / 1;
+    max-height: 360px;
     margin: 16px 24px 0;
   }
 
@@ -2254,20 +2256,23 @@ textarea {
   }
 
   .wang_grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 20px 18px;
   }
 
   .wang_nav_grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   }
 
   .wang_tabbar {
-    max-width: 1120px;
+    max-width: none;
   }
 
   .wang_mini_player {
-    max-width: 1072px;
+    max-width: none;
+    left: 16px;
+    right: 16px;
+    transform: none;
   }
 
   .wang_detail_hero {
