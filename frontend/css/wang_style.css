@@ -2208,3 +2208,78 @@ textarea {
     font-size: 16px;
   }
 }
+
+/* ========== 宽屏适配（≥768px 桌面/平板预览） ========== */
+@media (min-width: 768px) {
+  body {
+    background: #eceef2;
+  }
+
+  .wang_app {
+    max-width: 1120px;
+  }
+
+  /* 登录 / 注册 / 播放页保持窄版式 */
+  .wang_app_no_tab,
+  .wang_app_player {
+    max-width: 560px;
+  }
+
+  .wang_header {
+    padding: 0 24px;
+  }
+
+  .wang_search_box {
+    max-width: 420px;
+  }
+
+  .wang_banner {
+    aspect-ratio: 4 / 1;
+    margin: 16px 24px 0;
+  }
+
+  .wang_quick {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 18px 8px;
+    margin: 16px 24px 0;
+    padding: 20px 12px;
+  }
+
+  .wang_section {
+    padding: 0 24px;
+  }
+
+  .wang_section_title {
+    font-size: 19px;
+  }
+
+  .wang_grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px 18px;
+  }
+
+  .wang_nav_grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .wang_tabbar {
+    max-width: 1120px;
+  }
+
+  .wang_mini_player {
+    max-width: 1072px;
+  }
+
+  .wang_detail_hero {
+    padding: 74px 32px 26px;
+  }
+
+  .wang_detail_cover {
+    width: 150px;
+    height: 150px;
+  }
+
+  .wang_ai_form {
+    max-width: 640px;
+  }
+}
